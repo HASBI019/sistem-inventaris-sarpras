@@ -149,6 +149,14 @@
     gap: 18px;
 }
 
+.guest-error {
+    color: #dc2626;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
 .guest-card .btn-primary {
     background-image: linear-gradient(135deg, var(--hijau-utama), var(--hijau-terang));
     border: none;

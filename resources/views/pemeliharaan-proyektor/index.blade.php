@@ -36,7 +36,7 @@
 
         {{-- ringkasan status -- diklik buat filter tabel di bawah, klik lagi buat reset --}}
         <div class="row g-3 mb-4">
-            <div class="col-md-4">
+            <div class="col-md-6 col-lg-3">
                 <button type="button" class="stat-accent-card accent-success btn-filter-status-proyektor w-100 text-start" data-status="normal">
                     <div class="stat-accent-icon accent-success"><i class="bi bi-check-circle-fill"></i></div>
                     <div>
@@ -45,7 +45,7 @@
                     </div>
                 </button>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-6 col-lg-3">
                 <button type="button" class="stat-accent-card accent-warning btn-filter-status-proyektor w-100 text-start" data-status="perlu_perhatian">
                     <div class="stat-accent-icon accent-warning"><i class="bi bi-exclamation-triangle-fill"></i></div>
                     <div>
@@ -54,12 +54,21 @@
                     </div>
                 </button>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-6 col-lg-3">
                 <button type="button" class="stat-accent-card accent-danger btn-filter-status-proyektor w-100 text-start" data-status="perlu_pemeliharaan">
                     <div class="stat-accent-icon accent-danger"><i class="bi bi-tools"></i></div>
                     <div>
                         <div class="stat-accent-value">{{ $ringkasanStatus['perlu_pemeliharaan'] }}</div>
                         <div class="stat-accent-label">Perlu Pemeliharaan</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <button type="button" class="stat-accent-card accent-secondary btn-filter-status-proyektor w-100 text-start" data-status="dalam_pemeliharaan">
+                    <div class="stat-accent-icon accent-secondary"><i class="bi bi-wrench-adjustable-circle-fill"></i></div>
+                    <div>
+                        <div class="stat-accent-value">{{ $ringkasanStatus['dalam_pemeliharaan'] }}</div>
+                        <div class="stat-accent-label">Dalam Pemeliharaan</div>
                     </div>
                 </button>
             </div>
@@ -82,7 +91,7 @@
             </div>
         </div>
 
-        <div class="card card-elevated">
+        <div class="card card-elevated" id="kartuTabelProyektor">
             <div class="card-body">
                     <table class="table table-bordered mb-0" id="tabelProyektor">
                         <thead class="table-light">
@@ -234,7 +243,7 @@
             });
 
             // klik kartu ringkasan status -> filter tabel di bawah, klik lagi kartu yang sama buat reset
-            const labelStatusProyektor = { normal: 'Normal', perlu_perhatian: 'Perlu Perhatian', perlu_pemeliharaan: 'Perlu Pemeliharaan' };
+            const labelStatusProyektor = { normal: 'Normal', perlu_perhatian: 'Perlu Perhatian', perlu_pemeliharaan: 'Perlu Pemeliharaan', dalam_pemeliharaan: 'Dalam Pemeliharaan' };
             let filterStatusProyektor = null;
 
             $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
@@ -256,8 +265,13 @@
 
             $('.btn-filter-status-proyektor').on('click', function () {
                 const status = $(this).data('status');
-                filterStatusProyektor = filterStatusProyektor === status ? null : status;
+                const aktifkanFilter = filterStatusProyektor !== status;
+                filterStatusProyektor = aktifkanFilter ? status : null;
                 terapkanFilterStatusProyektor();
+
+                if (aktifkanFilter) {
+                    document.getElementById('kartuTabelProyektor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             });
 
             $('#btnResetFilterStatusProyektor').on('click', function () {

@@ -45,10 +45,12 @@ class AsetUmum extends Model
             : $this->peminjamanDetailAktifSekarang()->sum('jumlah');
     }
 
-    // status real, ikut peminjaman aktif kalau kolomnya masih "tersedia"
+    // status real. Cuma 'rusak' & 'pemeliharaan' yang diambil dari kolom (status manual admin).
+    // 'dipinjam' SENGAJA gak dipercaya dari kolom -- itu selalu dihitung dari peminjaman aktif,
+    // jadi nilai 'dipinjam' yang nyangkut di database gak bikin barang kepake terus.
     public function getStatusEfektifAttribute()
     {
-        if (in_array($this->status, ['rusak', 'pemeliharaan', 'dipinjam'])) {
+        if (in_array($this->status, ['rusak', 'pemeliharaan'])) {
             return $this->status;
         }
 
@@ -58,10 +60,6 @@ class AsetUmum extends Model
     // sisa unit yang beneran bisa dipinjam sekarang
     public function getJumlahTersediaSekarangAttribute()
     {
-        if ($this->status === 'dipinjam') {
-            return 0;
-        }
-
         return max(0, $this->jumlah_stok - $this->jumlahDipinjamSekarang());
     }
 

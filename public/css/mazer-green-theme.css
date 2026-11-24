@@ -1,11 +1,4 @@
-/*
- * Override warna Mazer (biru default) -> hijau STT Cipasung (#0F6B4C).
- * File ini dimuat SETELAH css/mazer/main/app.css & app-dark.css, tanpa compile ulang SCSS.
- * Banyak komponen Bootstrap 5 di Mazer menyimpan warna sebagai CSS variable per-komponen
- * (bukan cuma satu variabel global), jadi beberapa selector di bawah ini sengaja
- * ditulis dobel: versi biasa (mode terang) + versi "body.theme-dark ..." (mode gelap),
- * supaya kedua tema tetap konsisten hijau.
- */
+
 
 :root,
 body.theme-dark {
@@ -577,17 +570,9 @@ body.theme-dark .table-light th {
     color: #fff;
 }
 
-/* Ukuran teks/tombol/badge/padding (semua yang pakai satuan rem) ngikutin lebar layar secara
-   HALUS/PROPORSIONAL -- bukan loncat di beberapa titik ukuran tetap, dan SENGAJA berlaku juga di
-   desktop/PC (bukan cuma HP) -- biar di browser zoom 100% tampilannya udah keliatan compact kayak
-   di-zoom-out ke ~80% manual, gak perlu user zoom-out sendiri. HP kecil (<=320px) dapet ukuran
-   paling kecil (52%), PC/layar lebar (>=768px) mentok di 80%, di antaranya nyusut/ngegede pelan-
-   pelan ngikutin lebar layar asli device (BUKAN zoom browser -- zoom gak ngubah lebar layar jadi
-   gak kepengaruh rumus ini, hasilnya konsisten di device manapun). Sengaja gak pakai properti
-   `zoom` -- itu bentrok sama sidebar yang position:fixed + height:100vh (bikin sidebar "kedetach"
-   dari kontennya di banyak browser). */
+/* Ukuran teks/tombol/badge/padding */
 html {
-    font-size: clamp(8.32px, calc(8.32px + (12.8px - 8.32px) * ((100vw - 320px) / (768px - 320px))), 12.8px);
+    font-size: clamp(7.488px, calc(7.488px + (11.52px - 7.488px) * ((100vw - 320px) / (768px - 320px))), 11.52px);
 }
 
 .sidebar-wrapper,
@@ -623,9 +608,6 @@ footer {
     z-index: 1045;
 }
 
-/* Toolbar atas halaman (tombol "+Tambah" & kotak pencarian/urutan) -- class ini gak punya CSS
-   bawaan sama sekali, jadi cuma numpuk polos tanpa jarak. Dikasih flex + gap biar rapi, dan
-   ditumpuk vertikal (bukan berdempetan) di layar sempit. */
 .page-toolbar {
     align-items: center;
     display: flex;
@@ -753,6 +735,7 @@ body.theme-dark .footer a:focus {
 .stat-accent-card.accent-success { border-left-color: #0F6B4C; }
 .stat-accent-card.accent-warning { border-left-color: #DDA23F; }
 .stat-accent-card.accent-danger { border-left-color: #CD5A5A; }
+.stat-accent-card.accent-secondary { border-left-color: #6c757d; }
 
 .stat-accent-icon {
     align-items: center;
@@ -768,6 +751,7 @@ body.theme-dark .footer a:focus {
 .stat-accent-icon.accent-success { background: rgba(15, 107, 76, .1); color: #0F6B4C; }
 .stat-accent-icon.accent-warning { background: rgba(221, 162, 63, .15); color: #DDA23F; }
 .stat-accent-icon.accent-danger { background: rgba(205, 90, 90, .12); color: #CD5A5A; }
+.stat-accent-icon.accent-secondary { background: rgba(108, 117, 125, .12); color: #6c757d; }
 
 .stat-accent-value {
     font-size: 1.6rem;

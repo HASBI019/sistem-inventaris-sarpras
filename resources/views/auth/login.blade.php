@@ -10,7 +10,10 @@
             <input id="email" type="email" name="email" value="{{ old('email') }}"
                    placeholder="Contoh: hasbi10222175@sttcipasung.ac.id" required autofocus autocomplete="username">
             @error('email')
-                <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @php
+                    $throttleMatch = preg_match('/dalam (\d+) detik/', $message, $throttleMatches);
+                @endphp
+                <p class="guest-error" @if($throttleMatch) id="throttle-message" data-seconds="{{ $throttleMatches[1] }}" @endif>{{ $message }}</p>
             @enderror
         </div>
 
@@ -31,7 +34,7 @@
             </button>
         </div>
         @error('password')
-            <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+            <p class="guest-error">{{ $message }}</p>
         @enderror
 
         <!-- Submit -->
@@ -100,6 +103,20 @@
 
         document.addEventListener('DOMContentLoaded', function () {
             // Keep the modal closed by default unless explicitly requested.
+
+            const throttleEl = document.getElementById('throttle-message');
+            if (throttleEl) {
+                let seconds = parseInt(throttleEl.dataset.seconds, 10);
+                const interval = setInterval(function () {
+                    seconds--;
+                    if (seconds <= 0) {
+                        clearInterval(interval);
+                        throttleEl.textContent = 'Anda sudah bisa mencoba masuk lagi.';
+                        return;
+                    }
+                    throttleEl.textContent = throttleEl.textContent.replace(/\d+ detik/, seconds + ' detik');
+                }, 1000);
+            }
         });
     </script>
 </x-guest-layout>

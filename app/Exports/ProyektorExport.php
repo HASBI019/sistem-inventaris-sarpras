@@ -101,3 +101,4 @@ class ProyektorExport implements FromArray, WithStyles, WithColumnWidths
         ];
     }
 }
+
